@@ -4,16 +4,16 @@
 
 ## 安装
 
-在 DeepSeek Harness 的 **插件 → 添加插件** 中填入以下地址，将 `OWNER` 替换为这个仓库的 GitHub 用户名或组织名。
+在 DeepSeek Harness 的 **插件 → 添加插件** 中填入以下地址。
 
 ```text
-github:OWNER/agent-toolkit#path:/plugins/deepseek/dsh-jd-price
+github:mrdear/agent-toolkit#path:/plugins/deepseek/dsh-jd-price
 ```
 
 Web 版也可以通过 CLI 安装到当前 profile。
 
 ```sh
-dsh plugin --profile web add 'github:OWNER/agent-toolkit#path:/plugins/deepseek/dsh-jd-price'
+dsh plugin --profile web add 'github:mrdear/agent-toolkit#path:/plugins/deepseek/dsh-jd-price'
 ```
 
 ## 填写或更新 Cookie
