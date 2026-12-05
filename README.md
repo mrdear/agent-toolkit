@@ -14,11 +14,14 @@
 
 ## 安装通用 Skill
 
-在要使用 Skill 的项目根目录执行以下命令。将 `SKILL_NAME` 换成 `skills/` 下的目录名。
+在目标项目根目录按需执行对应的安装命令。
 
-```sh
-npx skills add mrdear/agent-toolkit --skill SKILL_NAME -a universal
-```
+| Skill | 用途 | 安装命令 |
+| --- | --- | --- |
+| [think](skills/think/SKILL.md) | 梳理想法、比较方案，把讨论收敛成决策和实施计划。 | `npx skills add mrdear/agent-toolkit --skill think -a universal` |
+| [write](skills/write/SKILL.md) | 审阅和改写中英文技术文章，可点评单段，也可按要求逐段详审全文。 | `npx skills add mrdear/agent-toolkit --skill write -a universal` |
+| [summary](skills/summary/SKILL.md) | 将已经确定的决策或方案整理成一页 A4 文档，支持图表和 PDF。 | `npx skills add mrdear/agent-toolkit --skill summary -a universal` |
+| [refactor](skills/refactor/SKILL.md) | 按指定范围重构，或处理当前改动中具体的命名、重复和职责边界问题。 | `npx skills add mrdear/agent-toolkit --skill refactor -a universal` |
 
 Skill 会安装到当前项目的 `.agents/skills/`，DeepSeek Harness 和其他支持该目录的客户端可以从这里加载它。
 
