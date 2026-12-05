@@ -1,0 +1,9 @@
+node_modules/
+.env
+.env.*
+*.log
+credentials.json
+cache/
+*.cookie
+*.ck
+.DS_Store

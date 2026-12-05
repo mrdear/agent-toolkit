@@ -1,0 +1,3 @@
+- insert:
+    - id: jd-price-v2
+      name: '@local/dsh-jd-price-v2'
