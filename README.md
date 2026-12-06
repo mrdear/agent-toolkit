@@ -51,6 +51,22 @@ github:mrdear/agent-toolkit#path:/plugins/deepseek/dsh-jd-price
 dsh plugin --profile web add 'github:mrdear/agent-toolkit#path:/plugins/deepseek/dsh-jd-price'
 ```
 
+### search-cli 联网搜索与抓取
+
+在 DeepSeek 中通过 `@lynq-cli/search-cli` 提供多引擎联网搜索与网页 Markdown 抓取，默认 `auto` 自动 fallback，免 Key 开箱可用，也支持在插件设置中配置各引擎 API Key。[插件说明](plugins/deepseek/dsh-search-cli/README.md)
+
+在桌面端打开 **插件 → 添加插件**，填入以下地址。
+
+```text
+github:mrdear/agent-toolkit#path:/plugins/deepseek/dsh-search-cli
+```
+
+使用 Web 版时，可以通过 CLI 将插件安装到 `web` profile。
+
+```sh
+dsh plugin --profile web add 'github:mrdear/agent-toolkit#path:/plugins/deepseek/dsh-search-cli'
+```
+
 ## CLI 工具
 
 ### search-cli

@@ -1,0 +1,3 @@
+- insert:
+    - id: search-cli
+      name: '@local/dsh-search-cli'
