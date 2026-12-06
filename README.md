@@ -9,6 +9,7 @@
 | [`skills/`](skills/) | 通用 Skill，每个子目录包含一个 `SKILL.md`。 |
 | [`scripts/link-skills.mjs`](scripts/link-skills.mjs) | 交互式将本地 `skills/` 软链接到 `~/.agents/skills/` 或当前目录 `.agents/skills/`。 |
 | [`plugins/deepseek/`](plugins/deepseek/) | DeepSeek Harness 插件，每个子目录是一个独立安装包。 |
+| [`cli/search-cli/`](cli/search-cli/) | Go 命令行工具，提供 `search` 与 `fetch` 能力，默认 Markdown 优先返回。 |
 
 新增或调整条目时遵循 [维护约定](AGENTS.md)。
 
@@ -22,6 +23,7 @@
 | [write](skills/write/SKILL.md) | 审阅和改写中英文技术文章，可点评单段，也可按要求逐段详审全文。 | `npx skills add mrdear/agent-toolkit --skill write -a universal` |
 | [summary](skills/summary/SKILL.md) | 将已经确定的决策或方案整理成一页 A4 文档，支持图表和 PDF。 | `npx skills add mrdear/agent-toolkit --skill summary -a universal` |
 | [refactor](skills/refactor/SKILL.md) | 按指定范围重构，或处理当前改动中具体的命名、重复和职责边界问题。 | `npx skills add mrdear/agent-toolkit --skill refactor -a universal` |
+| [search-cli](skills/search-cli/SKILL.md) | 使用 `search-cli` 进行多引擎联网搜索、网页 Markdown 抓取、安装与凭据配置。 | `npx skills add mrdear/agent-toolkit --skill search-cli -a universal` |
 
 Skill 会安装到当前项目的 `.agents/skills/`，DeepSeek Harness 和其他支持该目录的客户端可以从这里加载它。
 
@@ -47,4 +49,16 @@ github:mrdear/agent-toolkit#path:/plugins/deepseek/dsh-jd-price
 
 ```sh
 dsh plugin --profile web add 'github:mrdear/agent-toolkit#path:/plugins/deepseek/dsh-jd-price'
+```
+
+## CLI 工具
+
+### search-cli
+
+基于 Go 的命令行工具，提供 `search` 和 `fetch` 能力，默认 Markdown 优先返回。[使用说明](cli/search-cli/README.md)
+
+```sh
+npm install -g @lynq-cli/search-cli
+# 或本地源码构建
+cd cli/search-cli && go build -o search-cli ./cmd/search-cli
 ```

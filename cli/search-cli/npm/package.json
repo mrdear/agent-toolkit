@@ -1,0 +1,24 @@
+{
+  "name": "@lynq-cli/search-cli",
+  "version": "0.0.0",
+  "description": "Multi-engine web search and fetch CLI with Markdown-first output",
+  "license": "MIT",
+  "bin": {
+    "search-cli": "bin/search-cli.js"
+  },
+  "files": [
+    "bin/search-cli.js",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mrdear/agent-toolkit.git",
+    "directory": "cli/search-cli"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
