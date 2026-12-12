@@ -27,6 +27,10 @@
 
 Skill 会安装到当前项目的 `.agents/skills/`，DeepSeek Harness 和其他支持该目录的客户端可以从这里加载它。
 
+换机器时，可以重新执行上面的安装命令。手动迁移全局 Skill 时，将仓库里的整个 `skills/<name>/` 复制到新机器的 `~/.agents/skills/<name>/`，带上案例、参考资料、脚本和素材。使用软链接时，在新机器上运行下方脚本重建链接。
+
+`think`、`write` 和 `refactor` 复制后即可使用。另两个 Skill 的运行环境按需准备。见 [search-cli 安装说明](skills/search-cli/SKILL.md#安装与检查)和 [summary 渲染环境](skills/summary/SKILL.md#安装与检查)。
+
 本地克隆本仓库后，也可以在任意目录运行交互式脚本，将 `skills/` 下的 Skill 软链接到 `~/.agents/skills/` 或当前目录的 `.agents/skills/`：
 
 ```sh

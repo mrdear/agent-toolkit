@@ -1,126 +1,47 @@
 ---
 name: summary
-description: "Turn an agreed decision, plan, or meeting conclusion into a one-page A4 brief in HTML and PDF. Use when the user asks for a one-pager, a decision paper, 把方案整理成一页纸, or 把讨论结论做成单页 PDF."
+description: "用户需要一页纸、单页决策稿或 one-pager 时，将已明确的决定、方案或会议结论排成一页 A4，交付 HTML 和 PDF。"
 metadata:
   version: "1.0.0"
 ---
 
-# Summary: One Paper After Think
+# 把决定留在一页纸上
 
-Use the conclusion from a finished discussion, an approved plan, or meeting notes as the source for the paper. A completed `think` discussion is one such source.
+让没参加讨论的人读完也能回答三个问题。定了什么？为什么这么定？接下来做什么？
 
-For a document request, deliver a single A4 paper. Add a diagram when it clarifies the structure. For a chat recap such as “用三句话总结”, answer in the conversation.
+用户只要“用三句话总结”这类对话摘要时，直接在聊天中回答。
 
-## Relationship With Think
+## 安装与检查
 
-`think` explores and decides. `summary` records the finished thinking.
+迁移时带上整个 `summary/`，包括 `assets/`、`scripts/` 和 `references/`。生成 PDF 需要 Python 3.10+、Pango、WeasyPrint 和 pypdf。已有可用环境时直接复用。
 
-If the material leaves the decision open, ask which conclusion the paper should record.
+在 macOS 上可用 `brew install python pango` 补齐系统依赖。其他平台的安装方法和中文字体恢复步骤见[系统依赖与字体](references/production.md#dependencies)。首次安装时，在 Skill 目录外创建独立的 Python 环境。
 
-Accept:
-- Idea judgment from `think`
-- Approved design summary
-- Architecture or product decision
-- Keep / remove evaluation
-- Implementation handoff
-- Meeting notes that already contain a clear conclusion
+```sh
+python3 -m venv "$HOME/.venvs/agent-toolkit-summary"
+. "$HOME/.venvs/agent-toolkit-summary/bin/activate"
+python3 -m pip install weasyprint pypdf
+python3 -c 'from weasyprint import HTML; from pypdf import PdfReader'
+```
 
-Do not handle:
-- Resume, CV, portfolio, letter, changelog, slide deck
-- Long white paper or multi-page report
-- Open-ended brainstorming with no recommendation
+换到新终端后，重新执行上面的激活命令，或用 `"$HOME/.venvs/agent-toolkit-summary/bin/python"` 替换构建命令中的 `python3`。
 
-## Language
+## 先选内容
 
-Match the user's language.
+以原始材料为准，保留最有力的依据、接受的代价和可能改变结论的前提。“先试用两周”只代表同意试用。材料里有多个互斥方案且没有定论时，先问要记录哪一个。
 
-| User language | Template |
-|---|---|
-| Chinese | `assets/templates/one-pager.html` |
-| English | `assets/templates/one-pager-en.html` |
-| Japanese or mixed CJK | `assets/templates/one-pager.html`, then visually verify line breaks |
+只写有出处的数字、日期和负责人。非必要的空栏目直接删掉，影响行动的缺口用 `[缺口: …]` 或 `[GAP: …]` 标明。要引用会变化的外部事实时，先核对来源。组织材料时可参考[写作指南](references/writing.md)。
 
-## One-Paper Structure
+## 排版与交付
 
-Use this shape unless the user's material strongly suggests a better one-page order:
+1. 按成稿语言选[中文、日文或混排模板](assets/templates/one-pager.html)或[英文模板](assets/templates/one-pager-en.html)。复制到交付目录，在副本中填好正文和元数据。按副本位置修正字体的相对路径，使其指向本 Skill 的 `assets/fonts/`。调整版式时看[设计规范](references/design.md)。
+2. 图能让关系更清楚时，按[图表指南](references/diagrams.md)从 `assets/diagrams/` 选图，将填好的 SVG 嵌入正文的 `<figure>`。图注写出结论，重绘他人图表时标注“示意重绘”或“Schematic redrawn”。
+3. 在本 Skill 目录运行下方命令，传入**已填好的 HTML 文件**。脚本检查占位符和实际页数，成功后在原文件旁写出同名 PDF。
 
-| Section | Content |
-|---|---|
-| Header | Decision name, one-line subtitle, date/context |
-| Metrics | 3-4 constraints, signals, costs, milestones, or success measures |
-| Core judgment | 1-2 short paragraphs naming the recommendation and reason |
-| Evidence | 3-5 short bullets with facts, observations, or tradeoffs |
-| Risks | 2-3 bullets, each paired with mitigation or owner |
-| Next move | One concrete action with owner or trigger |
-
-Length targets:
-- Chinese: 400-600 characters
-- English: 200-350 words
-- Keep the PDF to exactly one page
-
-## Content Rules
-
-- Preserve the decision from the source material.
-- Keep the strongest reason and the highest-risk assumption.
-- Use numbers only when they came from the source conversation or checked material.
-- Mark gaps as `[缺口: ...]` or `[GAP: ...]`.
-- Remove ceremonial openings and generic strategic language.
-- Section headlines should read as a standalone outline.
-- If a claim depends on current external facts, verify the source before writing.
-
-## Diagrams
-
-Use a diagram only when it reduces cognitive load. A paragraph is better when the relationship is linear or already obvious.
-
-Diagram templates live in `assets/diagrams/`. Extract the `<svg>` block and place it inside a `<figure>` in the one-pager body, or build it separately when the user wants an image asset.
-
-| Need | Diagram template |
-|---|---|
-| Components, system boundaries | `architecture.html` |
-| Decisions, branches, workflow | `flowchart.html` |
-| Priorities or positioning | `quadrant.html` |
-| Category comparison | `bar-chart.html` |
-| Trends over time | `line-chart.html` |
-| Share of whole, up to 6 items | `donut-chart.html` |
-| Lifecycle or state transitions | `state-machine.html` |
-| Milestones, roadmap | `timeline.html` |
-| Cross-role process | `swimlane.html` |
-| Hierarchy | `tree.html` |
-| Layered stack | `layer-stack.html` |
-| Overlap between 2-3 sets | `venn.html` |
-| OHLC / stock movement | `candlestick.html` |
-| Contribution bridge | `waterfall.html` |
-
-Rules:
-- One paper usually gets zero or one diagram.
-- Use two diagrams only when the paper is mostly visual and still fits one page.
-- Captions state the insight, not the chart type.
-- Redrawn third-party paper figures must be captioned as `示意重绘` / `Schematic redrawn`.
-
-## Design Rules
-
-Read `references/design.md` when editing layout or CSS. The short version:
-
-- A4 parchment background `#f5f4ed`
-- Ink blue `#1B365D` as the only accent
-- Warm neutrals only; avoid cool gray
-- Chinese uses TsangerJinKai02 with CJK fallbacks
-- English uses Charter / Georgia-style serif
-- Serif heading weight 500, body 400
-- No italic
-- Tags use solid hex backgrounds, never `rgba()`
-- Depth uses quiet ring / whisper shadow, no hard drop shadows
-
-## Build And Verify
-
-Copy the matching template into the user's output directory and fill in that copy. Adjust its relative font URLs to point to this skill's `assets/fonts/` from the saved HTML. Run the following command from the skill directory.
-
-```bash
+```sh
 python3 scripts/build.py "/path/to/decision.html"
 ```
 
-The command checks for unfilled placeholders and writes `decision.pdf` beside the HTML once the rendered PDF has exactly one page. If it overflows, shorten the content and rebuild the same file. See [production notes](references/production.md) for rendering dependencies and template checks.
+打开本次生成的 PDF，确认只有一页 A4，文字、图例和图注清晰完整。溢出时先删重复或较弱的论据，再重新生成。依赖和排版问题见[制作说明](references/production.md)。
 
-## Handoff
-
-Return the generated HTML/PDF paths and a one-sentence note naming the decision captured. If a diagram was used, name which template supplied it.
+交付 HTML 和 PDF 链接，用一句话点明记录的决定。构建失败时说明具体阻塞，只交付本次实际生成的文件。

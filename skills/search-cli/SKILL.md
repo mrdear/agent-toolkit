@@ -1,121 +1,63 @@
 ---
 name: search-cli
-description: "Use search-cli for multi-engine web search, Markdown-first webpage fetching, CLI installation, and API key configuration. Use when searching live web info (news, docs, X.com, financial updates), reading a URL as clean Markdown, or installing and configuring @lynq-cli/search-cli."
+description: "用 search-cli 联网查找资料、核对最新信息、把公开网页抓成 Markdown，或安装和配置 @lynq-cli/search-cli 的搜索引擎与 API Key。"
 ---
 
-# search-cli
+# 查到能回答问题的原文
 
-使用 `search-cli` 完成联网搜索与网页正文抓取。默认返回 Markdown，内置多引擎 `auto` 路由与自动 fallback（接口报错或返回空结果时自动切换下一个可用引擎）。
+有明确网址就用 `fetch` 读正文。需要找来源时先用 `search`，再打开最可能回答问题的原文。优先找一手资料，核对日期、版本和适用范围。证据足够就停，把来源链接放在对应结论旁。
 
 ## 安装与检查
 
-执行前先检查命令是否已安装：
+首次使用或换机后，先用 `command -v search-cli` 查找命令。已有命令且 `search-cli --help` 能显示帮助时，直接使用。
 
-```sh
-command -v search-cli
-```
-
-未安装时优先全局安装（Node.js >= 18，按当前平台自动拉取预编译二进制）：
+长期使用时，建议通过 Node.js 18+ 和 npm 全局安装。保留 npm 的可选依赖，安装器会按平台选择预编译程序。
 
 ```sh
 npm install -g @lynq-cli/search-cli
+search-cli --help
 ```
 
-不方便全局安装时，可直接用 `npx` 免安装运行：
+临时使用时，可用 `npx` 直接运行查询或抓取。
 
 ```sh
-npx -y @lynq-cli/search-cli search "golang generics"
+npx -y @lynq-cli/search-cli search --limit 5 "site:go.dev Go release notes"
 npx -y @lynq-cli/search-cli fetch "https://go.dev/doc/"
 ```
 
-已有本仓库源码且安装 Go 时，也可本地构建：
+已有完整仓库和 Go 1.24+ 时，也可以从仓库根目录构建。后续在构建目录下用 `./search-cli` 运行。
 
 ```sh
-cd cli/search-cli && go build -o search-cli ./cmd/search-cli
+cd cli/search-cli
+go build -o search-cli ./cmd/search-cli
+./search-cli --help
 ```
 
-## 常用命令
-
-### 1. 联网搜索（`search`）
+## 搜索与抓取
 
 ```sh
-search-cli search [flags] <query>
-```
-
-常用参数：
-- `-e, --engine <name>`：指定引擎（默认 `auto`）。显式指定时仅使用该引擎，不触发 fallback。
-- `--limit <n>`：最大结果条数（默认 `10`）。
-- `--format <markdown|json>`：输出格式（默认 `markdown`）。
-- `--timeout <duration>`：请求超时时间（默认 `30s`）。
-
-默认 `auto` 顺序：`keenable → jina → exa → firecrawl → markdownnew → tavily`。
-
-示例：
-
-```sh
-search-cli search "NVDA earnings latest"
-search-cli search --limit 5 "site:x.com openai"
-search-cli search -e exa --format json "golang 1.24 release notes"
-```
-
-### 2. 网页抓取（`fetch`）
-
-```sh
-search-cli fetch [flags] <url>
-```
-
-常用参数：
-- `-e, --engine <name>`：指定引擎（默认 `auto`）。显式指定时不触发 fallback。
-- `--format <markdown|json>`：输出格式（默认 `markdown`）。
-- `--timeout <duration>`：请求超时时间（默认 `30s`）。
-
-默认 `auto` 顺序：`keenable → jina → firecrawl → markdownnew → local`。
-别名：`markdown.new` 等价于 `markdownnew`；`http` / `direct` 等价于 `local`。
-
-示例：
-
-```sh
+search-cli search --limit 5 "site:go.dev Go release notes"
 search-cli fetch "https://go.dev/doc/"
-search-cli fetch -e local "https://example.com"
-search-cli fetch --format json "https://go.dev/doc/"
 ```
 
-### 3. 配置与凭据管理（`config`）
+用搜索摘要筛选来源。遇到登录提示、空页或正文截断，先确认抓到了哪一段，再决定是否换来源。回答只覆盖能核实的内容。用户要求抓取 Markdown 时，按要求保留正文结构。
 
-无 API Key 时，免 Key 引擎（`keenable`、`markdownnew`、`jina` 抓取、`local`）即可开箱使用；配置 Key 后可启用更多引擎或提升额度。
+## 选引擎
 
-```sh
-# 查看当前生效配置、路径与各引擎可用状态（Key 自动脱敏）
-search-cli config show
-search-cli config path
+选项放在查询词或 URL 前。默认输出 Markdown，供程序处理时加 `--format json`。用 `--timeout 30s` 设置超时。
 
-# 写入配置：默认写入 ~/.search-cli/config.json（--global）
-search-cli config set jina.apiKey <key>
-search-cli config set engine auto
-search-cli config set fetchEngine auto
+- 省略 `-e` 时优先用已配置的可用引擎，`-e auto` 则从内置顺序开始。两种方式遇到错误或空结果都会尝试下一个可用引擎。指定具体引擎时只用该引擎。
+- 搜索支持 `keenable`、`jina`、`exa`、`firecrawl`、`markdownnew`、`tavily`。抓取支持 `keenable`、`jina`、`firecrawl`、`markdownnew`、`local`。
+- 自动抓取可能把网址交给外部服务。需要本机直连时用 `search-cli fetch -e local "https://example.com"`。
 
-# 写入当前目录 ./.search-cli/config.json（适合虚拟环境/容器持久化目录）
-search-cli config set --local tavily.apiKey <key>
+## 配置与凭据
 
-# 查询与删除
-search-cli config get tavily.apiKey
-search-cli config unset --local tavily.apiKey
-```
+排查配置时，用 `search-cli config show` 看生效值和来源，`search-cli config path` 查路径，`search-cli config get fetchEngine` 查单项。可先用免 Key 引擎。只有用户要求时才改配置，凭据通过本机变量传入，输出保持脱敏。
 
-配置加载优先级（低 → 高）：
-1. `~/.search-cli/config.json`（`--global`）
-2. `./.search-cli/config.json`（`--local`）
-3. 环境变量（`SEARCH_CLI_ENGINE`、`SEARCH_CLI_FETCH_ENGINE`、`<ENGINE>_API_KEY`、`<ENGINE>_BASE_URL`；设置 `SEARCH_CLI_CONFIG` 时作为单文件覆盖）
+默认写入 `~/.search-cli/config.json`。只为当前目录设置抓取偏好，可用 `search-cli config set --local fetchEngine local`。删除这项偏好用 `search-cli config unset --local fetchEngine`。
 
-支持的键：
-- `engine`、`fetchEngine`
-- `<engine>.apiKey`（支持逗号分隔多个 Key，遇到认证/限流/额度错误自动轮换）
-- `<engine>.baseURL`
-- `<engine>.enabled`（`true` / `false`，含 `local.enabled`）
+读取时 `./.search-cli/config.json` 覆盖全局同名字段。`SEARCH_CLI_CONFIG` 可指定单个文件取代这两层。引擎和凭据的环境变量优先级更高。
 
-## 使用建议
+`engine` 控制搜索偏好，`fetchEngine` 控制抓取偏好。引擎配置包括 `<engine>.enabled`、`<engine>.baseURL` 和 `<engine>.apiKey`。
 
-- 优先使用默认 `auto` 和默认 `markdown` 输出；仅在需要脚本解析时切换 `--format json`。
-- 需要 AI 汇总答案时可指定 `-e tavily`（需配置 Key）；静态网页或极速兜底可用 `-e markdownnew` 或 `-e local`。
-- 重 JS/SPA 页面（如 X.com、实时快讯页）直接使用默认 `auto`（优先 `keenable` / `jina`）。
-- 在 Git 仓库内使用 `--local` 保存 Key 时，避免将 `./.search-cli/` 提交到版本控制。
+换机后按需在新环境配置 `SEARCH_CLI_ENGINE`、`SEARCH_CLI_FETCH_ENGINE`、`<ENGINE>_BASE_URL` 和 `<ENGINE>_API_KEY`。例如 Jina 可读取 `JINA_API_KEY`，多个 Key 用逗号分隔。密钥留在运行环境中，迁移 Skill 时只复制 Skill 目录。
