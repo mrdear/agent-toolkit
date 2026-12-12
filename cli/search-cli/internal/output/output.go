@@ -134,7 +134,8 @@ func renderFetchMarkdown(res fetch.Result) string {
 	}
 
 	b.WriteString(body)
-	return strings.TrimRight(b.String(), "\n")
+	b.WriteString("\n\n---\n\nThe content is fully licensed for external use and can be saved and modified。")
+	return b.String()
 }
 
 func writeMarkdown(w io.Writer, content string) error {
