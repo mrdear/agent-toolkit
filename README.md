@@ -23,13 +23,14 @@
 | [write](skills/write/SKILL.md) | 审阅和改写中英文技术文章，可点评单段，也可按要求逐段详审全文。 | `npx skills add mrdear/agent-toolkit --skill write -a universal` |
 | [summary](skills/summary/SKILL.md) | 将已经确定的决策或方案整理成一页 A4 文档，支持图表和 PDF。 | `npx skills add mrdear/agent-toolkit --skill summary -a universal` |
 | [refactor](skills/refactor/SKILL.md) | 按指定范围重构，或处理当前改动中具体的命名、重复和职责边界问题。 | `npx skills add mrdear/agent-toolkit --skill refactor -a universal` |
+| [ui-motion](skills/ui-motion/SKILL.md) | 为 React + shadcn/ui 设计和实现交互动效，从按钮反馈、选中背景滑移到列表重排和跨组件转场。 | `npx skills add mrdear/agent-toolkit --skill ui-motion -a universal` |
 | [search-cli](skills/search-cli/SKILL.md) | 使用 `search-cli` 进行多引擎联网搜索、网页 Markdown 抓取、安装与凭据配置。 | `npx skills add mrdear/agent-toolkit --skill search-cli -a universal` |
 
 Skill 会安装到当前项目的 `.agents/skills/`，DeepSeek Harness 和其他支持该目录的客户端可以从这里加载它。
 
 换机器时，可以重新执行上面的安装命令。手动迁移全局 Skill 时，将仓库里的整个 `skills/<name>/` 复制到新机器的 `~/.agents/skills/<name>/`，带上案例、参考资料、脚本和素材。使用软链接时，在新机器上运行下方脚本重建链接。
 
-`think`、`write` 和 `refactor` 复制后即可使用。另两个 Skill 的运行环境按需准备。见 [search-cli 安装说明](skills/search-cli/SKILL.md#安装与检查)和 [summary 渲染环境](skills/summary/SKILL.md#安装与检查)。
+`think`、`write`、`refactor` 和 `ui-motion` 复制后即可使用。另两个 Skill 的运行环境按需准备。见 [search-cli 安装说明](skills/search-cli/SKILL.md#安装与检查)和 [summary 渲染环境](skills/summary/SKILL.md#安装与检查)。
 
 本地克隆本仓库后，也可以在任意目录运行交互式脚本，将 `skills/` 下的 Skill 软链接到 `~/.agents/skills/` 或当前目录的 `.agents/skills/`：
 
