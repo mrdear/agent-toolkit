@@ -55,7 +55,7 @@ type Resolved struct {
 var KnownEngines = []string{"keenable", "jina", "exa", "firecrawl", "markdownnew", "tavily"}
 
 // KnownFetchEngines defines the supported fetch engines in default auto order.
-var KnownFetchEngines = []string{"keenable", "jina", "firecrawl", "markdownnew", "local"}
+var KnownFetchEngines = []string{"fxtwitter", "keenable", "jina", "firecrawl", "markdownnew", "local"}
 
 type envBinding struct {
 	APIKey  string
@@ -63,6 +63,7 @@ type envBinding struct {
 }
 
 var engineEnvBindings = map[string]envBinding{
+	"fxtwitter":   {BaseURL: "FXTWITTER_BASE_URL"},
 	"firecrawl":   {APIKey: "FIRECRAWL_API_KEY", BaseURL: "FIRECRAWL_BASE_URL"},
 	"keenable":    {APIKey: "KEENABLE_API_KEY", BaseURL: "KEENABLE_BASE_URL"},
 	"markdownnew": {BaseURL: "MARKDOWNNEW_BASE_URL"},
@@ -447,7 +448,7 @@ func parseConfigKey(raw string) (parsedKey, error) {
 
 	engine := NormalizeEngineName(parts[0])
 	if !IsKnownAnyEngine(engine) {
-		return parsedKey{}, fmt.Errorf("unknown engine %q (known engines: %s, local)", engine, strings.Join(KnownEngines, ", "))
+		return parsedKey{}, fmt.Errorf("unknown engine %q (known engines: %s, fxtwitter, local)", engine, strings.Join(KnownEngines, ", "))
 	}
 
 	switch strings.ToLower(strings.TrimSpace(parts[1])) {

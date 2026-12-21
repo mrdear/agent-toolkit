@@ -76,7 +76,7 @@ dsh plugin --profile web add 'github:mrdear/agent-toolkit#path:/plugins/deepseek
 
 ### search-cli
 
-基于 Go 的命令行工具，提供 `search` 和 `fetch` 能力，默认 Markdown 优先返回。[使用说明](cli/search-cli/README.md)
+基于 Go 的命令行工具，提供 `search` 和 `fetch` 能力，默认输出 Markdown。`fetch` 在 `auto` 模式下优先用 FxTwitter 抓取 X 帖子及其中的长文。[使用说明](cli/search-cli/README.md)
 
 ```sh
 npm install -g @lynq-cli/search-cli

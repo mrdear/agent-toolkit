@@ -54,6 +54,7 @@ var (
 )
 
 func init() {
+	Register(fxtwitterEngine{})
 	Register(keenableEngine{})
 	Register(jinaEngine{})
 	Register(firecrawlEngine{})
@@ -89,7 +90,7 @@ func Run(ctx context.Context, req Request) (Result, error) {
 		return Result{}, err
 	}
 
-	chain, err := planEngines(req.Engine, req.Config)
+	chain, err := planEngines(req.Engine, targetURL, req.Config)
 	if err != nil {
 		return Result{}, err
 	}
@@ -145,7 +146,7 @@ func normalizeFetchURL(raw string) (string, error) {
 	return u.String(), nil
 }
 
-func planEngines(requested string, cfg config.Config) ([]Engine, error) {
+func planEngines(requested, targetURL string, cfg config.Config) ([]Engine, error) {
 	explicit := config.NormalizeEngineName(requested)
 	if explicit != "" && explicit != "auto" {
 		eng, ok := Find(explicit)
@@ -159,6 +160,9 @@ func planEngines(requested string, cfg config.Config) ([]Engine, error) {
 	seen := map[string]struct{}{}
 	add := func(eng Engine) {
 		name := eng.Name()
+		if name == "fxtwitter" && !fxTwitterStatusURL.MatchString(targetURL) {
+			return
+		}
 		if _, ok := seen[name]; ok {
 			return
 		}

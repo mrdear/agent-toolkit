@@ -35,6 +35,7 @@ cli/search-cli/
 
 | 引擎 | 说明 | 默认是否免 Key |
 | --- | --- | --- |
+| `fxtwitter` | 仅匹配 `x.com` 和 `twitter.com` 的 `/status/<id>` 帖子链接，提取正文、图片和 X Article（`FXTWITTER_BASE_URL`） | 是 |
 | `keenable` | 云端阅读器抓取（`/v1/fetch/public` 或 `/v1/fetch`） | 是（也可配置 Key） |
 | `jina` | Jina Reader 抓取（`r.jina.ai`） | 是（也可配置 Key 提升额度） |
 | `firecrawl` | 云端浏览器渲染抓取（`/v2/scrape`），适合 JS 渲染页面 | 是（也可配置 Key） |

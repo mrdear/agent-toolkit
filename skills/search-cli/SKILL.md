@@ -47,7 +47,8 @@ search-cli fetch "https://go.dev/doc/"
 选项放在查询词或 URL 前。默认输出 Markdown，供程序处理时加 `--format json`。用 `--timeout 30s` 设置超时。
 
 - 省略 `-e` 时优先用已配置的可用引擎，`-e auto` 则从内置顺序开始。两种方式遇到错误或空结果都会尝试下一个可用引擎。指定具体引擎时只用该引擎。
-- 搜索支持 `keenable`、`jina`、`exa`、`firecrawl`、`markdownnew`、`tavily`。抓取支持 `keenable`、`jina`、`firecrawl`、`markdownnew`、`local`。
+- 搜索支持 `keenable`、`jina`、`exa`、`firecrawl`、`markdownnew`、`tavily`。抓取支持 `fxtwitter`、`keenable`、`jina`、`firecrawl`、`markdownnew`、`local`。
+- `fetch -e auto` 遇到 `x.com` 或 `twitter.com` 的 `/status/<id>` 链接时优先用 `fxtwitter`。抓取 X Article 时使用发布文章的帖子链接。
 - 自动抓取可能把网址交给外部服务。需要本机直连时用 `search-cli fetch -e local "https://example.com"`。
 
 ## 配置与凭据
