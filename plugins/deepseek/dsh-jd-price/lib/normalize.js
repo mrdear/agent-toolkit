@@ -145,7 +145,7 @@ function cleanNamedList(list) {
  * 网页链路 → 统一模型。
  * @param {any} data callWebApi('getHistoryTrend') 返回的 data
  */
-export function normalizeWeb(data, { sku, url, signalPrice = null, now = Date.now() } = {}) {
+export function normalizeWeb(data, { sku, itemId, skuId, site, url, signalPrice = null, now = Date.now() } = {}) {
   const series = parseDatePrice(data?.datePrice);
   const warnings = [];
 
@@ -181,10 +181,12 @@ export function normalizeWeb(data, { sku, url, signalPrice = null, now = Date.no
 
   return finalize({
     sku,
+    itemId,
+    skuId,
     url, // 用调用方给的规范链接；spUrl 可能是京粉/短链
     sourceUrl: data?.spUrl || null,
     title: data?.spName || null,
-    site: data?.siteName || '京东',
+    site: site || data?.siteName || '京东',
     currentPrice,
     currentDate,
     low: lowPrice != null ? { price: lowPrice, date: lowDate } : null,

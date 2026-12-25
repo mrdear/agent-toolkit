@@ -93,9 +93,14 @@ function namedRow(model, names) {
  */
 export function formatReport(model, meta = {}) {
   const lines = [];
-  const title = model.title ? model.title.slice(0, 60) : '（慢慢买未返回商品名）';
-  lines.push(`京东 · ${model.sku ?? '未知 SKU'}`);
-  lines.push(title);
+  const title = model.title || '（慢慢买未返回商品名）';
+  if (model.itemId) {
+    const scope = model.skuId ? '规格 ' + model.skuId : '商品整体参考价';
+    lines.push([model.site, '商品 ' + model.itemId, scope].join(' · '));
+  } else {
+    lines.push(`京东 · ${model.sku ?? '未知 SKU'}`);
+  }
+  lines.push(model.skuId ? title : title.slice(0, 60));
 
   const current = model.currentPrice != null ? money(model.currentPrice) : '—';
   const low = model.low

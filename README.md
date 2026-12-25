@@ -40,9 +40,9 @@ Skill 会安装到当前项目的 `.agents/skills/`，DeepSeek Harness 和其他
 
 ## 安装 DeepSeek Harness 插件
 
-### 京东历史比价
+### 京东、淘宝和天猫历史比价
 
-在 DeepSeek 中使用慢慢买网页登录 Cookie 在线查询京东商品的历史最低价和近 90 天走势，支持本机缓存与对话内刷新。[插件说明](plugins/deepseek/dsh-jd-price/README.md)
+在 DeepSeek 中使用慢慢买网页登录 Cookie 查询京东、淘宝和天猫商品的历史最低价和近 90 天走势，支持指定规格、淘口令、本机缓存与对话内刷新。[插件说明](plugins/deepseek/dsh-jd-price/README.md)
 
 在桌面端打开 **插件 → 添加插件**，填入以下地址。
 

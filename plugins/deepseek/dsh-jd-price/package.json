@@ -2,7 +2,7 @@
   "name": "@local/dsh-jd-price-v2",
   "version": "0.1.0",
   "private": true,
-  "description": "在 DeepSeek Harness 中通过慢慢买网页登录 Cookie 查询京东商品历史价格与走势。",
+  "description": "在 DeepSeek Harness 中通过慢慢买网页登录 Cookie 查询京东、淘宝和天猫商品历史价格与走势。",
   "type": "module",
   "main": "lib/index.js",
   "exports": {
@@ -21,7 +21,7 @@
     "package.json"
   ],
   "scripts": {
-    "check": "node --check lib/index.js && node --check lib/query.js && node --check lib/manmanbuy.js && node --check lib/jd.js && node --check lib/normalize.js && node --check lib/format.js && node --check lib/store.js && node --check bin/cli.mjs"
+    "check": "node --check lib/index.js && node --check lib/query.js && node --check lib/manmanbuy.js && node --check lib/jd.js && node --check lib/taobao.js && node --check lib/normalize.js && node --check lib/format.js && node --check lib/store.js && node --check bin/cli.mjs"
   },
   "engines": {
     "node": ">=22.5"

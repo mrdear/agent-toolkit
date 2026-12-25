@@ -23,13 +23,13 @@ async function main() {
     return;
   }
   if (command === 'price' || command === 'doctor') {
-    if (!value) throw new Error('请提供京东商品链接或 SKU。');
+    if (!value) throw new Error('请提供京东、淘宝、天猫商品链接，或提供淘口令、京东 SKU。');
     const result = await queryPrice(value, { refresh: flags.includes('--refresh') });
     console.log(flags.includes('--json') ? JSON.stringify(result.model, null, 2) : formatReport(result.model, result));
     return;
   }
   if (command && command !== 'help' && command !== '--help') throw new Error('未知命令。');
-  console.log('dsh-jd-price set-cookie - | status | price <京东链接或SKU> [--refresh] [--json]');
+  console.log('dsh-jd-price set-cookie - | status | price <京东、淘宝或天猫链接 | 分享文案 | 淘口令 | 京东SKU> [--refresh] [--json]');
 }
 
 main().catch((error) => {

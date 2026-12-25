@@ -1,6 +1,6 @@
-# 京东历史比价
+# 京东、淘宝和天猫历史比价
 
-适用于 DeepSeek Harness。通过慢慢买网页登录 Cookie 查询京东商品历史最低价、近 90 天走势，并支持在对话中跳过缓存刷新。
+适用于 DeepSeek Harness。通过慢慢买网页登录 Cookie 查询京东、淘宝和天猫商品的历史最低价和近 90 天走势，支持在对话中跳过缓存刷新。
 
 ## 安装
 
@@ -26,7 +26,11 @@ dsh plugin --profile web add 'github:mrdear/agent-toolkit#path:/plugins/deepseek
 
 ## 查询与刷新历史价
 
-在 DeepSeek 对话中发送京东商品链接、短链或 SKU，插件在线查询慢慢买历史最低价和价格走势，并写入本机缓存（默认有效期 30 分钟）。
+在 DeepSeek 对话中发送商品信息，插件调用 `price_compare` 查价。结果默认在本机缓存 30 分钟。
+
+- 京东支持商品链接、短链和纯数字 SKU。
+- 淘宝和天猫支持商品链接、`e.tb.cn` 或 `m.tb.cn` 短链、分享文案和淘口令。分享文案优先使用链接。口令查价请核对返回的商品名，口令失效时改发详情页链接。
+- 查询特定规格时，请保留详情页链接中的 `skuId`。插件按商品和规格分别缓存。慢慢买没有收录该规格时会明确提示。去掉 `skuId` 可查商品整体参考价。
 
 在同一对话中说「刷新」，插件会复用上一件商品的链接，跳过本机缓存重新在线查询并在成功后更新缓存。
 
@@ -38,4 +42,6 @@ node bin/cli.mjs set-cookie - < /path/to/private-cookie.txt
 node bin/cli.mjs status
 node bin/cli.mjs price 100012043978
 node bin/cli.mjs price 100012043978 --refresh
+node bin/cli.mjs price 'https://item.taobao.com/item.htm?id=727772754422'
+node bin/cli.mjs price 'https://detail.tmall.com/item.htm?id=765103070787&skuId=5431751030696' --json
 ```

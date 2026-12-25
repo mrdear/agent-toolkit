@@ -59,7 +59,7 @@ export async function resolveJdTarget(input, { signal, fetchImpl = fetch, timeou
   const text = String(input ?? '').trim();
   const url = /^https?:\/\//i.test(text) ? text : `https://${text}`;
   if (!isJdShortLink(url)) {
-    throw new JdTargetError('没认出这是京东商品链接', '传 item.jd.com 商品页链接、item.m.jd.com/product/<sku>.html 或纯 SKU 数字。');
+    throw new JdTargetError('没认出商品链接', '请发送京东、淘宝、天猫商品链接，或提供淘口令、京东 SKU。');
   }
 
   const timeout = AbortSignal.timeout(timeoutMs);

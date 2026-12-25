@@ -59,13 +59,14 @@ export function apply(ctx, config) {
   ctx.tools.register({
     name: 'price_compare',
     description:
-      '查询京东商品的历史价格并给出比价结论：当前价、历史最低、30/60/180 天最低、60 天均价、618/双11 价与近 90 天走势。' +
-      '输入可以是 item.jd.com 商品链接、item.m.jd.com/product/<sku>.html、京东短链或纯 SKU 数字。' +
+      '查询京东、淘宝和天猫商品的当前参考价、历史最低价、30/60/180 天最低、60 天均价、618/双11 价与近 90 天走势。' +
+      '输入商品链接、京东或淘宝短链、淘宝分享文案、淘口令或纯数字京东 SKU。保留淘宝和天猫的 skuId，缺少时仅代表商品整体。' +
+      '按返回的商品名和规格核对分享文案，若不一致请提示用户核实。' +
       '用户在同一对话中说「刷新」时，复用上一件商品的链接并传 refresh=true 跳过本机缓存。',
     parameters: {
       type: 'object',
       properties: {
-        url: { type: 'string', description: '京东商品链接或 SKU' },
+        url: { type: 'string', description: '京东、淘宝、天猫商品链接或分享文案，也可填淘口令或京东 SKU' },
         refresh: { type: 'boolean', description: 'true 时跳过本机缓存，强制在线重新查询并更新缓存' },
       },
       required: ['url'],

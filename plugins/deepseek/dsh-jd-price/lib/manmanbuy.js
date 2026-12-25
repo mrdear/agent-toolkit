@@ -158,6 +158,12 @@ function ticketAuthorization(ticket) {
 
 function explainWebPayload(payload) {
   const message = typeof payload?.msg === 'string' && payload.msg ? payload.msg : '';
+  if (message.includes('获取不到商品原地址')) {
+    return new MmbError('慢慢买无法识别商品原地址', {
+      code: 'product_unresolved',
+      hint: '请重新复制商品详情页链接或带链接的分享文案。',
+    });
+  }
   return new MmbError(`慢慢买网页接口返回业务错误${message ? `：${message}` : ''}`, {
     code: 'web_business_error',
     raw: payload,
@@ -249,10 +255,9 @@ export async function callWebApi(params, { cookie, ticket, signal, fetchImpl = f
 }
 
 /**
- * 网页链路：京东历史价格。
- * @param {string} itemUrl 京东商品链接
+ * @param {string} input 商品链接或淘口令
  */
-export async function fetchWebHistory(itemUrl, options = {}) {
-  const data = await callWebApi({ method: 'getHistoryTrend', key: itemUrl }, options);
+export async function fetchWebHistory(input, options = {}) {
+  const data = await callWebApi({ method: 'getHistoryTrend', key: input }, options);
   return { source: 'web', data };
 }
