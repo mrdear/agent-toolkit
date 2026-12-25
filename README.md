@@ -9,7 +9,7 @@
 | [`skills/`](skills/) | 通用 Skill，每个子目录包含一个 `SKILL.md`。 |
 | [`scripts/link-skills.mjs`](scripts/link-skills.mjs) | 交互式将本地 `skills/` 软链接到 `~/.agents/skills/` 或当前目录 `.agents/skills/`。 |
 | [`plugins/deepseek/`](plugins/deepseek/) | DeepSeek Harness 插件，每个子目录是一个独立安装包。 |
-| [`cli/search-cli/`](cli/search-cli/) | Go 命令行工具，支持网页搜索、正文抓取和 FxTwitter 渠道查询，默认输出 Markdown。 |
+| [`cli/search-cli/`](cli/search-cli/) | Go 命令行工具，支持网页搜索、正文抓取及 FxTwitter、Hacker News、V2EX、60s 渠道查询，默认输出 Markdown。 |
 
 新增或调整条目时遵循 [维护约定](AGENTS.md)。
 
@@ -24,7 +24,7 @@
 | [summary](skills/summary/SKILL.md) | 将已经确定的决策或方案整理成一页 A4 文档，支持图表和 PDF。 | `npx skills add mrdear/agent-toolkit --skill summary -a universal` |
 | [refactor](skills/refactor/SKILL.md) | 按指定范围重构，或处理当前改动中具体的命名、重复和职责边界问题。 | `npx skills add mrdear/agent-toolkit --skill refactor -a universal` |
 | [ui-motion](skills/ui-motion/SKILL.md) | 为 React + shadcn/ui 设计和实现交互动效，从按钮反馈、选中背景滑移到列表重排和跨组件转场。 | `npx skills add mrdear/agent-toolkit --skill ui-motion -a universal` |
-| [search-cli](skills/search-cli/SKILL.md) | 使用 `search-cli` 搜索和抓取网页、查询 X 账号动态及讨论，管理安装与凭据。 | `npx skills add mrdear/agent-toolkit --skill search-cli -a universal` |
+| [search-cli](skills/search-cli/SKILL.md) | 使用 `search-cli` 搜索和抓取网页、查询 X 动态、HN 和 V2EX 讨论、60s 热榜与新闻，管理安装与凭据。 | `npx skills add mrdear/agent-toolkit --skill search-cli -a universal` |
 
 Skill 会安装到当前项目的 `.agents/skills/`，DeepSeek Harness 和其他支持该目录的客户端可以从这里加载它。
 
@@ -76,7 +76,7 @@ dsh plugin --profile web add 'github:mrdear/agent-toolkit#path:/plugins/deepseek
 
 ### search-cli
 
-基于 Go 的命令行工具，默认输出 Markdown。`search` 搜索网页，`fetch` 抓取正文并自动识别 X 帖子和长文。`fxtwitter` 可单独查询账号动态、文章、媒体、讨论、趋势、资料和关注关系。[使用说明](cli/search-cli/README.md)
+基于 Go 的命令行工具，默认输出 Markdown。`search` 搜索网页，`fetch` 抓取正文并自动识别 X 帖子和长文。`fxtwitter` 可单独查询账号动态、文章、媒体、讨论、趋势、资料和关注关系。`hn` 和 `v2ex` 查询社区话题与回复，`60s` 读取热榜、日报和 AI 新闻。[使用说明](cli/search-cli/README.md)
 
 ```sh
 npm install -g @lynq-cli/search-cli

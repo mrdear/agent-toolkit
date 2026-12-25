@@ -22,6 +22,8 @@ func Run(ctx context.Context, args []string, stdout, stderr io.Writer) int {
 		return runFetch(ctx, args[1:], stdout, stderr)
 	case "fxtwitter":
 		return runFxTwitter(ctx, args[1:], stdout, stderr)
+	case "hn", "v2ex", "60s":
+		return runChannel(ctx, args[0], args[1:], stdout, stderr)
 	case "config":
 		return runConfig(args[1:], stdout, stderr)
 	default:
@@ -41,6 +43,9 @@ Commands:
   search    Search the web with multi-engine auto fallback (default: markdown)
   fetch     Fetch a URL with multi-engine auto fallback (default: markdown)
   fxtwitter Read X timelines, articles, media, conversations, trends and accounts
+  hn        Search Hacker News stories and comments, read threads and user activity
+  v2ex      Search V2EX and read hot, latest or node topics and replies
+  60s       Read trending lists, daily news and AI news
   config    Manage API keys and engine settings (~/.search-cli & ./.search-cli)
   help      Show this help message
 
