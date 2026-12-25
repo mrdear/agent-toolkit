@@ -1,6 +1,6 @@
 # search-cli
 
-基于 Go 的命令行工具，提供 `search`、`fetch` 和 `config` 子命令，默认以 Markdown 格式优先输出。
+基于 Go 的命令行工具，提供 `search`、`fetch`、`fxtwitter` 和 `config` 子命令，默认输出 Markdown。
 
 ## 目录结构
 
@@ -9,10 +9,10 @@ cli/search-cli/
 ├── go.mod
 ├── cmd/search-cli/main.go        # 程序入口
 └── internal/
-    ├── cli/                      # 子命令分发与参数解析 (search / fetch / config)
+    ├── cli/                      # 子命令分发与参数解析
     ├── config/                   # 多目录配置文件 (~/.search-cli 与 ./.search-cli) 与环境变量
     ├── search/                   # 多搜索引擎接入、auto 路由与自动 fallback
-    ├── fetch/                    # 多引擎网页抓取、auto 路由与自动 fallback
+    ├── fetch/                    # 多引擎网页抓取、auto 路由与 FxTwitter 查询
     └── output/                   # 输出格式化（默认 markdown，支持 json）
 ```
 
@@ -51,6 +51,26 @@ npm install -g @lynq-cli/search-cli
 # 或免安装直接运行
 npx @lynq-cli/search-cli search "golang generics"
 ```
+
+## FxTwitter 渠道
+
+`search-cli fxtwitter` 仅请求 FxTwitter，复用 `fxtwitter.baseURL` 和 `FXTWITTER_BASE_URL`，出错时直接返回。账号名可以带 `@`。
+
+```sh
+search-cli fxtwitter timeline dotey --since 24h --limit 20 --format json
+search-cli fxtwitter articles dotey
+search-cli fxtwitter media dotey
+search-cli fxtwitter conversation "https://x.com/dotey/status/2134778081307173318" --sort latest
+search-cli fxtwitter trends
+search-cli fxtwitter profile dotey
+search-cli fxtwitter followers dotey
+search-cli fxtwitter following dotey
+```
+
+- `timeline` 包含回复。`--since` 按相对时长筛选，如 `30m`、`24h`，没有更新时 JSON 返回空的 `items`。
+- `articles` 返回标题、摘要和帖子链接，阅读完整长文用 `search-cli fetch <帖子链接>`。
+- `conversation` 的 `--sort` 可选 `likes`（默认）和 `latest`。JSON 中的 `thread` 是对话串，`items` 是回复，`--limit` 只限制回复。
+- 列表只请求一页，`--limit` 默认 20，最多 100 条，`trends` 最多 50 条。所有命令支持 `--format markdown|json` 和 `--timeout 30s`。
 
 ## 构建与运行
 

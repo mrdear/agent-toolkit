@@ -40,25 +40,32 @@ func (fxtwitterEngine) Name() string { return "fxtwitter" }
 
 func (fxtwitterEngine) Available(_ config.EngineConfig) bool { return true }
 
+func fxTwitterGet(ctx context.Context, baseURL, path string, secrets []string, dst any) (int, error) {
+	endpoint, err := resolveEndpoint(baseURL, "https://api.fxtwitter.com", "/2/"+path)
+	if err != nil {
+		return 0, err
+	}
+	status, body, err := doJSONRequest(ctx, http.MethodGet, endpoint, nil, nil, secrets)
+	if err != nil {
+		return 0, fmt.Errorf("fxtwitter: %w", err)
+	}
+	if status != http.StatusOK {
+		return status, fmt.Errorf("fxtwitter returned HTTP %d", status)
+	}
+	if err := json.Unmarshal(body, dst); err != nil {
+		return status, fmt.Errorf("fxtwitter: decode response: %w", err)
+	}
+	return status, nil
+}
+
 func (fxtwitterEngine) Fetch(ctx context.Context, req EngineRequest) (Result, error) {
 	match := fxTwitterStatusURL.FindStringSubmatch(req.URL)
 	if match == nil {
 		return Result{}, fmt.Errorf("fxtwitter: expected an x.com or twitter.com post URL with /status/<id>")
 	}
-	endpoint, err := resolveEndpoint(req.BaseURL, "https://api.fxtwitter.com", "/2/status/"+match[1])
-	if err != nil {
-		return Result{}, err
-	}
-	status, body, err := doJSONRequest(ctx, http.MethodGet, endpoint, nil, nil, req.Secrets)
-	if err != nil {
-		return Result{}, fmt.Errorf("fxtwitter: %w", err)
-	}
-	if status != http.StatusOK {
-		return Result{}, fmt.Errorf("fxtwitter returned HTTP %d", status)
-	}
 	var parsed fxTwitterResponse
-	if err := json.Unmarshal(body, &parsed); err != nil {
-		return Result{}, fmt.Errorf("fxtwitter: decode response: %w", err)
+	if _, err := fxTwitterGet(ctx, req.BaseURL, "status/"+match[1], req.Secrets, &parsed); err != nil {
+		return Result{}, err
 	}
 	if parsed.Code != http.StatusOK {
 		return Result{}, fmt.Errorf("fxtwitter returned code %d", parsed.Code)

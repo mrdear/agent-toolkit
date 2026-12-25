@@ -1,11 +1,11 @@
 ---
 name: search-cli
-description: "用 search-cli 联网查找资料、核对最新信息、把公开网页抓成 Markdown，或安装和配置 @lynq-cli/search-cli 的搜索引擎与 API Key。"
+description: "用 search-cli 联网搜索和抓取网页，查询 X/Twitter 账号动态、长文、媒体、讨论、关注关系和热门趋势，或安装和配置 @lynq-cli/search-cli。"
 ---
 
 # 查到能回答问题的原文
 
-有明确网址就用 `fetch` 读正文。需要找来源时先用 `search`，再打开最可能回答问题的原文。优先找一手资料，核对日期、版本和适用范围。证据足够就停，把来源链接放在对应结论旁。
+有明确网址就用 `fetch` 读正文。查 X 账号动态或帖子讨论用 `fxtwitter`。需要找来源时先用 `search`，再打开最可能回答问题的原文。优先找一手资料，核对日期、版本和适用范围。证据足够就停，把来源链接放在对应结论旁。
 
 ## 安装与检查
 
@@ -41,6 +41,26 @@ search-cli fetch "https://go.dev/doc/"
 ```
 
 用搜索摘要筛选来源。遇到登录提示、空页或正文截断，先确认抓到了哪一段，再决定是否换来源。回答只覆盖能核实的内容。用户要求抓取 Markdown 时，按要求保留正文结构。
+
+## 查询 X / Twitter
+
+用 `search-cli fxtwitter --help` 查看渠道命令。若本机版本低于 0.1.3，可用 `npx -y @lynq-cli/search-cli@latest fxtwitter` 加相同参数临时运行。渠道命令只请求 FxTwitter，免 Key，失败时直接报告错误。
+
+```sh
+search-cli fxtwitter timeline dotey --since 24h --limit 20 --format json
+search-cli fxtwitter articles dotey
+search-cli fxtwitter media dotey
+search-cli fxtwitter conversation "https://x.com/dotey/status/2134778081307173318" --sort latest
+search-cli fxtwitter trends
+search-cli fxtwitter profile dotey
+search-cli fxtwitter followers dotey
+search-cli fxtwitter following dotey
+```
+
+- 查看近期动态时用 `timeline`，包含回复。`--since` 指定相对时长，如 `30m`、`24h`。列表只查一页，默认最多 20 条。多次查询时按帖子 ID 去重。
+- `articles` 提供标题和摘要。读全文时将结果的帖子 `url` 交给 `fetch`。
+- `conversation` 默认按点赞排序，追踪新回复用 `--sort latest`。JSON 的 `thread` 是原帖所在的对话串，`items` 是回复，`--limit` 只限制回复。
+- 用关键词找 X 帖子时，可用 `search` 加 `site:x.com` 查公开网页索引，再核对原帖和日期。索引可能漏掉新帖。
 
 ## 选引擎
 

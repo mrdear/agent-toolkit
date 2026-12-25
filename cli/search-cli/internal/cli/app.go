@@ -20,6 +20,8 @@ func Run(ctx context.Context, args []string, stdout, stderr io.Writer) int {
 		return runSearch(ctx, args[1:], stdout, stderr)
 	case "fetch":
 		return runFetch(ctx, args[1:], stdout, stderr)
+	case "fxtwitter":
+		return runFxTwitter(ctx, args[1:], stdout, stderr)
 	case "config":
 		return runConfig(args[1:], stdout, stderr)
 	default:
@@ -38,6 +40,7 @@ Usage:
 Commands:
   search    Search the web with multi-engine auto fallback (default: markdown)
   fetch     Fetch a URL with multi-engine auto fallback (default: markdown)
+  fxtwitter Read X timelines, articles, media, conversations, trends and accounts
   config    Manage API keys and engine settings (~/.search-cli & ./.search-cli)
   help      Show this help message
 
