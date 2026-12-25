@@ -8,7 +8,7 @@
 | --- | --- |
 | [`skills/`](skills/) | 通用 Skill，每个子目录包含一个 `SKILL.md`。 |
 | [`scripts/link-skills.mjs`](scripts/link-skills.mjs) | 交互式将本地 `skills/` 软链接到 `~/.agents/skills/` 或当前目录 `.agents/skills/`。 |
-| [`plugins/deepseek/`](plugins/deepseek/) | DeepSeek Harness 插件，每个子目录是一个独立安装包。 |
+| [`plugins/deepseek/`](plugins/deepseek/) | DeepSeek Harness 插件，可独立安装[京东、淘宝和天猫历史比价](plugins/deepseek/dsh-jd-price/)和 [search-cli 联网搜索与抓取](plugins/deepseek/dsh-search-cli/)。 |
 | [`cli/search-cli/`](cli/search-cli/) | Go 命令行工具，支持网页搜索、正文抓取及 FxTwitter、Hacker News、V2EX、60s 渠道查询，默认输出 Markdown。 |
 
 新增或调整条目时遵循 [维护约定](AGENTS.md)。

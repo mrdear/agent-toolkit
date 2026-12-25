@@ -2,6 +2,10 @@
 
 适用于 DeepSeek Harness。内置 `@lynq-cli/search-cli` 依赖，安装插件后即可直接在对话中调用多引擎联网搜索与网页 Markdown 抓取，免 Key 开箱可用。
 
+试着问「在 go.dev 搜索 Go 的发布说明，打开第一条结果，列出文档章节」。下图节选了搜索工具返回的链接和抓取工具提取的 Markdown 标题。
+
+![搜索 Go 官方发布说明并抓取第一条结果的 Markdown 标题](screenshots/search-fetch.png)
+
 ## 安装
 
 在 DeepSeek Harness 的 **插件 → 添加插件** 中填入以下地址：

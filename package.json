@@ -1,0 +1,10 @@
+{
+  "name": "agent-toolkit",
+  "private": true,
+  "dsh": {
+    "bundles": [
+      "./plugins/deepseek/dsh-jd-price",
+      "./plugins/deepseek/dsh-search-cli"
+    ]
+  }
+}
