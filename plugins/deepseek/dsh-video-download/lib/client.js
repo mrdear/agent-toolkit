@@ -21,7 +21,7 @@ window.__ModuleLoader__.load({
       }
     }
 
-    function apply(ctx) {
+    function registerMenu(ctx) {
       ctx.effect(() => ctx.contextMenus.register({
         id: 'video-download.save',
         target: 'file',
@@ -47,6 +47,7 @@ window.__ModuleLoader__.load({
       }), 'video-download: save file');
     }
 
-    return { inject: ['contextMenus', 'fileActions', 'remote', 'remote:workspaceFiles'], apply };
+    function apply(ctx) { ctx.inject(['contextMenus', 'fileActions', 'remote', 'remote:workspaceFiles'], registerMenu); }
+    return { inject: [], apply };
   },
 });

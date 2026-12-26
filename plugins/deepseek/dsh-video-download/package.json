@@ -1,6 +1,6 @@
 {
   "name": "@local/dsh-video-download",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "在 DeepSeek Harness 中通过 yt-dlp 查看视频信息、下载视频、提取音频和保存字幕。",
   "type": "module",
@@ -24,11 +24,6 @@
       "patch": "./cordis.patch.yml"
     },
     "client": {
-      "inject": [
-        "@deepseek-ai/dsh-client-ui-context-menu",
-        "@deepseek-ai/dsh-client-ui-file-actions",
-        "@deepseek-ai/dsh-api-workspace-files"
-      ],
       "platform": "web"
     }
   },

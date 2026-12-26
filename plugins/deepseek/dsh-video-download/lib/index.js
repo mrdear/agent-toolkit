@@ -4,7 +4,7 @@ import Schema from '@deepseek-ai/schemastery';
 import { downloadOptions, formats, modes, qualities, resolveDownloader, runDownloader, sizeText } from './yt-dlp.js';
 
 export const name = 'video-download';
-export const inject = ['tools', 'agents', 'workingDirectory', 'sandboxPolicy', 'fs', 'subprocess', 'jobs'];
+export const inject = ['tools', 'agents', 'sessionProjections', 'sandboxPolicy', 'fs', 'subprocess', 'jobs'];
 
 export const Config = Schema.object({
   outputDirectory: Schema.string().default('downloads').description('保存目录，相对路径以会话工作目录为准，也可填写允许写入的绝对路径'),
@@ -14,6 +14,12 @@ export const Config = Schema.object({
 
 const url = { type: 'string', description: '单条视频的 HTTP 或 HTTPS 链接' };
 const labels = { video: '下载视频', audio: '提取音频', subtitles: '下载字幕' };
+
+function workingDirectory(ctx, exec) {
+  const service = ctx.get('workingDirectory');
+  if (service) return service.ensure(exec.agent, exec.signal);
+  return ctx.sandboxPolicy.resolve({ session: exec.agent.session }).workspaceRoot;
+}
 
 async function outputRoot(ctx, session, cwd, directory, signal) {
   const policy = ctx.sandboxPolicy.resolve({ session });
@@ -95,7 +101,7 @@ export function apply(ctx, config) {
     isConcurrencySafe: () => true,
     async execute({ url }, exec) {
       if (!exec.agent) throw new Error('请在会话中查询视频信息。');
-      const cwd = await ctx.workingDirectory.ensure(exec.agent, exec.signal);
+      const cwd = await workingDirectory(ctx, exec);
       const executable = await resolveDownloader(ctx.subprocess, url, false, exec.signal);
       const text = await runDownloader(ctx.subprocess, executable, cwd, url, exec.signal);
       return { text };
@@ -142,10 +148,10 @@ export function apply(ctx, config) {
     async execute(args, exec) {
       if (!exec.agent) throw new Error('请在会话中发起下载。');
       const { session } = exec.agent;
-      const boundary = ctx.agents.turnBoundaryOf(session);
-      if (boundary.openTurnStartSeq === null) throw new Error('请在会话中发起下载。');
+      const boundary = ctx.agents.turnBoundaryOf?.(session) ?? ctx.sessionProjections.stateOf(session, 'turnBoundary');
+      if (!boundary || boundary.openTurnStartSeq === null) throw new Error('请在会话中发起下载。');
       const options = downloadOptions(args, config);
-      const cwd = await ctx.workingDirectory.ensure(exec.agent, exec.signal);
+      const cwd = await workingDirectory(ctx, exec);
       const root = await outputRoot(ctx, session, cwd, config.outputDirectory, exec.signal);
       const executable = await resolveDownloader(ctx.subprocess, args.url, true, exec.signal);
       const label = labels[args.mode ?? 'video'];
