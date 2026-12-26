@@ -8,7 +8,7 @@
 | --- | --- |
 | [`skills/`](skills/) | 通用 Skill，每个子目录包含一个 `SKILL.md`。 |
 | [`scripts/link-skills.mjs`](scripts/link-skills.mjs) | 交互式将本地 `skills/` 软链接到 `~/.agents/skills/` 或当前目录 `.agents/skills/`。 |
-| [`plugins/deepseek/`](plugins/deepseek/) | DeepSeek Harness 插件，可独立安装[京东、淘宝和天猫历史比价](plugins/deepseek/dsh-jd-price/)和 [search-cli 联网搜索与抓取](plugins/deepseek/dsh-search-cli/)。 |
+| [`plugins/deepseek/`](plugins/deepseek/) | DeepSeek Harness 插件，可独立安装[京东、淘宝和天猫历史比价](plugins/deepseek/dsh-jd-price/)、[search-cli 联网搜索与抓取](plugins/deepseek/dsh-search-cli/)和[视频下载](plugins/deepseek/dsh-video-download/)。 |
 | [`cli/search-cli/`](cli/search-cli/) | Go 命令行工具，支持网页搜索、正文抓取及 FxTwitter、Hacker News、V2EX、60s 渠道查询，默认输出 Markdown。 |
 
 新增或调整条目时遵循 [维护约定](AGENTS.md)。
@@ -70,6 +70,22 @@ github:mrdear/agent-toolkit#path:/plugins/deepseek/dsh-search-cli
 
 ```sh
 dsh plugin --profile web add 'github:mrdear/agent-toolkit#path:/plugins/deepseek/dsh-search-cli'
+```
+
+### 视频下载
+
+在 DeepSeek 中查看 YouTube、哔哩哔哩、X 等视频的清晰度和字幕，下载视频、提取 MP3 或保存 SRT 字幕。运行 Harness 的主机需安装 `yt-dlp` 和 FFmpeg。[插件说明](plugins/deepseek/dsh-video-download/README.md)
+
+在桌面端打开 **插件 → 添加插件**，填入以下地址。
+
+```text
+github:mrdear/agent-toolkit#path:/plugins/deepseek/dsh-video-download
+```
+
+使用 Web 版时，可以通过 CLI 将插件安装到 `web` profile。
+
+```sh
+dsh plugin --profile web add 'github:mrdear/agent-toolkit#path:/plugins/deepseek/dsh-video-download'
 ```
 
 ## CLI 工具

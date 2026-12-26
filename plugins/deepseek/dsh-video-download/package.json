@@ -1,0 +1,44 @@
+{
+  "name": "@local/dsh-video-download",
+  "version": "0.1.0",
+  "private": true,
+  "description": "在 DeepSeek Harness 中通过 yt-dlp 查看视频信息、下载视频、提取音频和保存字幕。",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "README.md",
+    "package.json"
+  ],
+  "engines": {
+    "node": ">=22.5"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-context-menu",
+        "@deepseek-ai/dsh-client-ui-file-actions",
+        "@deepseek-ai/dsh-api-workspace-files"
+      ],
+      "platform": "web"
+    }
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mrdear/agent-toolkit.git",
+    "directory": "plugins/deepseek/dsh-video-download"
+  },
+  "dependencies": {
+    "@deepseek-ai/schemastery": "~3.19.0"
+  }
+}

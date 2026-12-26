@@ -4,7 +4,8 @@
   "dsh": {
     "bundles": [
       "./plugins/deepseek/dsh-jd-price",
-      "./plugins/deepseek/dsh-search-cli"
+      "./plugins/deepseek/dsh-search-cli",
+      "./plugins/deepseek/dsh-video-download"
     ]
   }
 }

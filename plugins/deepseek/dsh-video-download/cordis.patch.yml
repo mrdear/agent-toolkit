@@ -1,0 +1,3 @@
+- insert:
+    - id: video-download
+      name: '@local/dsh-video-download'
