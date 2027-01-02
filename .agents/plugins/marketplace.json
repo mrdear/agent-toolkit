@@ -1,0 +1,20 @@
+{
+  "name": "mrdear-agent-toolkit",
+  "interface": {
+    "displayName": "Agent Toolkit"
+  },
+  "plugins": [
+    {
+      "name": "tern",
+      "source": {
+        "source": "local",
+        "path": "./plugins/codex-claude/tern"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "tern",
+  "version": "0.2.2",
+  "description": "Use seven Mac apps through Tern, with guided setup and free commands for Calendar, Reminders, Notes, Mail, Photos, Maps and Apple Music.",
+  "author": {
+    "name": "Lynq",
+    "url": "https://tern.mrdear.cn/"
+  },
+  "homepage": "https://tern.mrdear.cn/",
+  "repository": "https://github.com/mrdear/agent-toolkit",
+  "keywords": ["macos", "calendar", "reminders", "notes", "mail", "photos", "maps", "apple-music"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Tern · 雁回",
+        "shortDescription": "用自然语言操作 Mac 上的 7 款应用",
+        "longDescription": "查看日历空档，整理邮件和备忘录，安排提醒，挑选照片，查询路线，播放 Apple Music。首次使用时，Agent 会引导你下载 Tern 并安装所需的命令行工具。所有应用命令均可免费使用。",
+        "developerName": "Lynq",
+        "category": "Productivity",
+        "capabilities": ["Read", "Write"],
+        "websiteURL": "https://tern.mrdear.cn/zh/",
+        "privacyPolicyURL": "https://tern.mrdear.cn/zh/privacy/",
+        "termsOfServiceURL": "https://tern.mrdear.cn/zh/terms/",
+        "defaultPrompt": [
+          "帮我看看明天下午日历上有哪些空档。",
+          "找出今天需要我回复的邮件，列出要点。",
+          "帮我从照片里挑出上次去京都拍的风景照。"
+        ],
+        "brandColor": "#007AFF",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      }
+    }
+  }
+}

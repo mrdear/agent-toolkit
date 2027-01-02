@@ -1,0 +1,14 @@
+{
+  "name": "mrdear-agent-toolkit",
+  "description": "mrdear 维护的 Claude Code 插件和实用 Skill。",
+  "owner": {
+    "name": "mrdear"
+  },
+  "plugins": [
+    {
+      "name": "tern",
+      "source": "./plugins/codex-claude/tern",
+      "description": "让 Claude Code 使用 Mac 上的日历、提醒事项、备忘录、邮件、照片、地图和 Apple Music。含 Tern 下载与安装指引。"
+    }
+  ]
+}

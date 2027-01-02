@@ -1,0 +1,11 @@
+{
+  "name": "tern",
+  "version": "0.2.2",
+  "description": "Use seven Mac apps through Tern, with guided setup and free commands for Calendar, Reminders, Notes, Mail, Photos, Maps and Apple Music.",
+  "author": {
+    "name": "Lynq",
+    "url": "https://tern.mrdear.cn/"
+  },
+  "homepage": "https://tern.mrdear.cn/",
+  "repository": "https://github.com/mrdear/agent-toolkit"
+}
