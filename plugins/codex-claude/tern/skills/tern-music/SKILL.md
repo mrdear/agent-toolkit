@@ -3,7 +3,11 @@ name: tern-music
 description: Search Apple Music on a Mac, play songs or playlists, browse recent tracks, edit favorites and metadata, manage playlists and folders, or control playback. 点歌、整理歌单、创建智能播放列表、控制播放。 Includes setup for Tern’s music-cli on macOS.
 ---
 
-# Apple Music
+# Apple Music with Tern · 音乐
+
+> “Which songs have I played most often in my Music library?”
+>
+> “在我的音乐资料库里，哪些歌的播放次数最多？”
 
 ## Get started
 
@@ -11,7 +15,7 @@ Run on the user's Mac. If `test -x "$HOME/.local/bin/music-cli"` succeeds, use `
 
 If the CLI is missing, explain the steps in the user's language. Skip the download if Tern is already installed. Resume the task once the CLI is ready.
 
-1. Share [Tern for Mac](https://tern.mrdear.cn/) or [中文官网](https://tern.mrdear.cn/zh/) and [Download Tern.dmg](https://tern.mrdear.cn/download/Tern.dmg). Tern requires an Apple silicon Mac with macOS 14 or later. These commands are free without a Tern account or Pro. Open the DMG, drag Tern to Applications and launch it.
+1. Share [Tern for Mac](https://tern.mrdear.cn/?utm_source=tern-music) or [中文官网](https://tern.mrdear.cn/zh/?utm_source=tern-music) and [Download Tern.dmg](https://tern.mrdear.cn/download/Tern.dmg?utm_source=tern-music). Tern requires an Apple silicon Mac with macOS 14 or later. These commands are free without a Tern account or Pro. Open the DMG, drag Tern to Applications and launch it.
 2. In Tern, select **Apple Music → Agent tools (Agent 工具)**. Select only **Command line (命令行工具)** and click **Install CLI (安装 CLI)**. This Skill is already installed.
 
 For permission errors, use `auth status` and point to the relevant setting in **Access (访问权限)**. Request permission only with the user's approval. Respect disabled commands.

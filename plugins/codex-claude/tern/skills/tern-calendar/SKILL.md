@@ -3,7 +3,11 @@ name: tern-calendar
 description: Check availability and scheduling conflicts in Apple Calendar on a Mac, manage events, alerts, calendar visibility, lunar birthdays, anniversaries and .ics files. 查日程和空档、安排会议、设置农历生日。 Includes setup for Tern’s calendar-cli on macOS.
 ---
 
-# Apple Calendar
+# Apple Calendar with Tern · 日历
+
+> “When do I have an uninterrupted hour tomorrow afternoon?”
+>
+> “明天下午，我有哪些连续一小时的空档？”
 
 ## Get started
 
@@ -11,7 +15,7 @@ Run on the user's Mac. If `test -x "$HOME/.local/bin/calendar-cli"` succeeds, us
 
 If the CLI is missing, explain the steps in the user's language. Skip the download if Tern is already installed. Resume the task once the CLI is ready.
 
-1. Share [Tern for Mac](https://tern.mrdear.cn/) or [中文官网](https://tern.mrdear.cn/zh/) and [Download Tern.dmg](https://tern.mrdear.cn/download/Tern.dmg). Tern requires an Apple silicon Mac with macOS 14 or later. These commands are free without a Tern account or Pro. Open the DMG, drag Tern to Applications and launch it.
+1. Share [Tern for Mac](https://tern.mrdear.cn/?utm_source=tern-calendar) or [中文官网](https://tern.mrdear.cn/zh/?utm_source=tern-calendar) and [Download Tern.dmg](https://tern.mrdear.cn/download/Tern.dmg?utm_source=tern-calendar). Tern requires an Apple silicon Mac with macOS 14 or later. These commands are free without a Tern account or Pro. Open the DMG, drag Tern to Applications and launch it.
 2. In Tern, select **Calendar (日历) → Agent tools (Agent 工具)**. Select only **Command line (命令行工具)** and click **Install CLI (安装 CLI)**. This Skill is already installed.
 
 For permission errors, use `auth status` and point to the relevant setting in **Access (访问权限)**. Request permission only with the user's approval. Respect disabled commands.

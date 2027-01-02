@@ -1,0 +1,18 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "groupings": [
+    {
+      "title": "Tern for Mac · 雁回",
+      "description": "Use Codex or Claude Code to find time for a meeting, draft a reply or pick photos on your Mac. 通过雁回操作 7 款 Mac 应用，所有应用命令免费。",
+      "skills": [
+        "tern-calendar",
+        "tern-reminders",
+        "tern-notes",
+        "tern-mail",
+        "tern-photos",
+        "tern-maps",
+        "tern-music"
+      ]
+    }
+  ]
+}

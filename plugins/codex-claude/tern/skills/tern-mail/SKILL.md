@@ -3,7 +3,11 @@ name: tern-mail
 description: Search and organize Apple Mail on a Mac, read selected messages, save attachments, or draft replies and forwards without sending. 查找邮件、保存附件、起草回复。 Includes setup for Tern’s mail-cli on macOS.
 ---
 
-# Apple Mail
+# Apple Mail with Tern · 邮件
+
+> “Find this week’s invoice emails and list their PDF attachments.”
+>
+> “找出这周收到的发票邮件，列出 PDF 附件。”
 
 ## Get started
 
@@ -11,7 +15,7 @@ Run on the user's Mac. If `test -x "$HOME/.local/bin/mail-cli"` succeeds, use `~
 
 If the CLI is missing, explain the steps in the user's language. Skip the download if Tern is already installed. Resume the task once the CLI is ready.
 
-1. Share [Tern for Mac](https://tern.mrdear.cn/) or [中文官网](https://tern.mrdear.cn/zh/) and [Download Tern.dmg](https://tern.mrdear.cn/download/Tern.dmg). Tern requires an Apple silicon Mac with macOS 14 or later. These commands are free without a Tern account or Pro. Open the DMG, drag Tern to Applications and launch it.
+1. Share [Tern for Mac](https://tern.mrdear.cn/?utm_source=tern-mail) or [中文官网](https://tern.mrdear.cn/zh/?utm_source=tern-mail) and [Download Tern.dmg](https://tern.mrdear.cn/download/Tern.dmg?utm_source=tern-mail). Tern requires an Apple silicon Mac with macOS 14 or later. These commands are free without a Tern account or Pro. Open the DMG, drag Tern to Applications and launch it.
 2. In Tern, select **Mail (邮件) → Agent tools (Agent 工具)**. Select only **Command line (命令行工具)** and click **Install CLI (安装 CLI)**. This Skill is already installed.
 
 For permission errors, use `auth status` and point to the relevant setting in **Access (访问权限)**. Request permission only with the user's approval. Respect disabled commands.

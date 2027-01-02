@@ -3,7 +3,11 @@ name: tern-photos
 description: Find and visually select photos or videos in Apple Photos on a Mac, export original photos or organize albums. 按地点或内容找照片、挑图、导出原片、整理相簿。 Includes setup for Tern’s photos-cli on macOS.
 ---
 
-# Apple Photos
+# Apple Photos with Tern · 照片
+
+> “Pick three landscape photos from my last trip to Kyoto.”
+>
+> “从我上次去京都拍的照片里挑出三张风景照。”
 
 ## Get started
 
@@ -11,7 +15,7 @@ Run on the user's Mac. If `test -x "$HOME/.local/bin/photos-cli"` succeeds, use 
 
 If the CLI is missing, explain the steps in the user's language. Skip the download if Tern is already installed. Resume the task once the CLI is ready.
 
-1. Share [Tern for Mac](https://tern.mrdear.cn/) or [中文官网](https://tern.mrdear.cn/zh/) and [Download Tern.dmg](https://tern.mrdear.cn/download/Tern.dmg). Tern requires an Apple silicon Mac with macOS 14 or later. These commands are free without a Tern account or Pro. Open the DMG, drag Tern to Applications and launch it.
+1. Share [Tern for Mac](https://tern.mrdear.cn/?utm_source=tern-photos) or [中文官网](https://tern.mrdear.cn/zh/?utm_source=tern-photos) and [Download Tern.dmg](https://tern.mrdear.cn/download/Tern.dmg?utm_source=tern-photos). Tern requires an Apple silicon Mac with macOS 14 or later. These commands are free without a Tern account or Pro. Open the DMG, drag Tern to Applications and launch it.
 2. In Tern, select **Photos (照片) → Agent tools (Agent 工具)**. Select only **Command line (命令行工具)** and click **Install CLI (安装 CLI)**. This Skill is already installed.
 
 For permission errors, use `auth status` and point to the relevant setting in **Access (访问权限)**. Request permission only with the user's approval. Respect disabled commands.

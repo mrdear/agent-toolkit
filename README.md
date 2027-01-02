@@ -1,5 +1,7 @@
 # agent-toolkit
 
+[![skills.sh](https://skills.sh/b/mrdear/agent-toolkit)](https://skills.sh/mrdear/agent-toolkit)
+
 个人维护的通用 Agent Skill 和客户端插件合集，每项都可以从 GitHub 单独安装。
 
 ## 目录
@@ -18,7 +20,7 @@
 
 让 Agent 帮你处理 Mac 上的日常事务。比如直接问「帮我看看明天下午日历上有没有连续一小时的空档」，或是「找出这周收到的发票邮件，把 PDF 附件存到下载目录」。
 
-[Tern（雁回）官网](https://tern.mrdear.cn/zh/) · [直接下载 Tern.dmg](https://tern.mrdear.cn/download/Tern.dmg) · 适用于 Apple 芯片和 macOS 14 及以上版本
+[Tern（雁回）官网](https://tern.mrdear.cn/zh/?utm_source=github) · [直接下载 Tern.dmg](https://tern.mrdear.cn/download/Tern.dmg?utm_source=github) · 适用于 Apple 芯片和 macOS 14 及以上版本
 
 7 款应用的 113 条命令均可免费使用，无需注册 Tern 账号。Pro 提供逐条命令的权限开关和本机加密操作记录。播放 Apple Music 在线曲库需要 Apple Music 订阅。
 
@@ -43,7 +45,7 @@ claude plugin install tern@mrdear-agent-toolkit
 ### 第一次使用
 
 1. 在这台 Mac 上新开一个 Agent 会话，直接说出需求。缺少对应工具时，Agent 会给出下载链接和安装步骤。
-2. 打开 [Tern.dmg](https://tern.mrdear.cn/download/Tern.dmg)，将 Tern 拖到「应用程序」并打开。已经安装可以跳过这一步。
+2. 打开 [Tern.dmg](https://tern.mrdear.cn/download/Tern.dmg?utm_source=github)，将 Tern 拖到「应用程序」并打开。已经安装可以跳过这一步。
 3. 在 Tern 中选择要用的应用，例如「日历」。在「Agent 工具」里只勾选「命令行工具」，点击「安装 CLI」。插件已包含 Skill，无需重复安装。
 4. 在「访问权限」里按需授权，回到会话告诉 Agent「已装好，继续」。
 

@@ -3,7 +3,11 @@ name: tern-notes
 description: Search, read, write and organize Apple Notes on a Mac. Manage links and attachments or create a Smart Folder for Quick Notes. 搜索和整理备忘录、记录想法、添加附件。 Includes setup for Tern’s notes-cli on macOS.
 ---
 
-# Apple Notes
+# Apple Notes with Tern · 备忘录
+
+> “Find my Kyoto travel notes and pull out the places I wanted to visit.”
+>
+> “找出我的京都旅行备忘录，整理出我想去的地方。”
 
 ## Get started
 
@@ -11,7 +15,7 @@ Run on the user's Mac. If `test -x "$HOME/.local/bin/notes-cli"` succeeds, use `
 
 If the CLI is missing, explain the steps in the user's language. Skip the download if Tern is already installed. Resume the task once the CLI is ready.
 
-1. Share [Tern for Mac](https://tern.mrdear.cn/) or [中文官网](https://tern.mrdear.cn/zh/) and [Download Tern.dmg](https://tern.mrdear.cn/download/Tern.dmg). Tern requires an Apple silicon Mac with macOS 14 or later. These commands are free without a Tern account or Pro. Open the DMG, drag Tern to Applications and launch it.
+1. Share [Tern for Mac](https://tern.mrdear.cn/?utm_source=tern-notes) or [中文官网](https://tern.mrdear.cn/zh/?utm_source=tern-notes) and [Download Tern.dmg](https://tern.mrdear.cn/download/Tern.dmg?utm_source=tern-notes). Tern requires an Apple silicon Mac with macOS 14 or later. These commands are free without a Tern account or Pro. Open the DMG, drag Tern to Applications and launch it.
 2. In Tern, select **Notes (备忘录) → Agent tools (Agent 工具)**. Select only **Command line (命令行工具)** and click **Install CLI (安装 CLI)**. This Skill is already installed.
 
 For permission errors, use `auth status` and point to the relevant setting in **Access (访问权限)**. Request permission only with the user's approval. Respect disabled commands.

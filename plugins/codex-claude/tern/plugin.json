@@ -7,7 +7,7 @@
     "name": "Lynq",
     "url": "https://tern.mrdear.cn/"
   },
-  "homepage": "https://tern.mrdear.cn/",
+  "homepage": "https://tern.mrdear.cn/?utm_source=codex",
   "repository": "https://github.com/mrdear/agent-toolkit",
   "keywords": ["macos", "calendar", "reminders", "notes", "mail", "photos", "maps", "apple-music"],
   "extensions": {
@@ -19,7 +19,7 @@
         "developerName": "Lynq",
         "category": "Productivity",
         "capabilities": ["Read", "Write"],
-        "websiteURL": "https://tern.mrdear.cn/zh/",
+        "websiteURL": "https://tern.mrdear.cn/zh/?utm_source=codex",
         "privacyPolicyURL": "https://tern.mrdear.cn/zh/privacy/",
         "termsOfServiceURL": "https://tern.mrdear.cn/zh/terms/",
         "defaultPrompt": [

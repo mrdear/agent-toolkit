@@ -3,7 +3,11 @@ name: tern-reminders
 description: Find, schedule, repeat, flag, edit or complete tasks in Apple Reminders on a Mac. Manage lists and batch changes. 查找待办、设置重复提醒、批量管理提醒事项。 Includes setup for Tern’s reminders-cli on macOS.
 ---
 
-# Apple Reminders
+# Apple Reminders with Tern · 提醒事项
+
+> “Which reminders are overdue? Group them by list.”
+>
+> “按清单列出我已经逾期的提醒事项。”
 
 ## Get started
 
@@ -11,7 +15,7 @@ Run on the user's Mac. If `test -x "$HOME/.local/bin/reminders-cli"` succeeds, u
 
 If the CLI is missing, explain the steps in the user's language. Skip the download if Tern is already installed. Resume the task once the CLI is ready.
 
-1. Share [Tern for Mac](https://tern.mrdear.cn/) or [中文官网](https://tern.mrdear.cn/zh/) and [Download Tern.dmg](https://tern.mrdear.cn/download/Tern.dmg). Tern requires an Apple silicon Mac with macOS 14 or later. These commands are free without a Tern account or Pro. Open the DMG, drag Tern to Applications and launch it.
+1. Share [Tern for Mac](https://tern.mrdear.cn/?utm_source=tern-reminders) or [中文官网](https://tern.mrdear.cn/zh/?utm_source=tern-reminders) and [Download Tern.dmg](https://tern.mrdear.cn/download/Tern.dmg?utm_source=tern-reminders). Tern requires an Apple silicon Mac with macOS 14 or later. These commands are free without a Tern account or Pro. Open the DMG, drag Tern to Applications and launch it.
 2. In Tern, select **Reminders (提醒事项) → Agent tools (Agent 工具)**. Select only **Command line (命令行工具)** and click **Install CLI (安装 CLI)**. This Skill is already installed.
 
 For permission errors, use `auth status` and point to the relevant setting in **Access (访问权限)**. Request permission only with the user's approval. Respect disabled commands.
